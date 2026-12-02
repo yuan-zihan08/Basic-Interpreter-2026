@@ -3,7 +3,7 @@
 #include <memory>
 #include <string>
 
-class VarState;
+class VarState; //前向声明
 
 class Expression {
  public:

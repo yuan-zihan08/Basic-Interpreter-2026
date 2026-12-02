@@ -1,5 +1,6 @@
 #pragma once
 
+#include <algorithm>
 #include <map>
 #include <memory>
 #include <vector>
@@ -20,4 +21,6 @@ class Recorder {
 
  private:
   // TODO.
+  std::map<int, std::unique_ptr<Statement>> lines_;
+
 };

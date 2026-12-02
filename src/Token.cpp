@@ -1,7 +1,7 @@
 #include "Token.hpp"
 
 TokenStream::TokenStream(std::vector<Token>&& tokens)
-    : tokens_(std::move(tokens)), cursor_(0) {}
+    : tokens_(std::move(tokens)), cursor_(0) {} 
 
 const Token* TokenStream::peek() const {
   if (cursor_ >= tokens_.size()) {

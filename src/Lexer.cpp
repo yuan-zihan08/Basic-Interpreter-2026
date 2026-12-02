@@ -7,7 +7,7 @@
 
 #include "utils/Error.hpp"
 
-const std::unordered_map<std::string, TokenType> TABLE = {
+const std::unordered_map<std::string, TokenType> TABLE = {  //关键字表
     {"LET", TokenType::LET},     {"PRINT", TokenType::PRINT},
     {"INPUT", TokenType::INPUT}, {"END", TokenType::END},
     {"REM", TokenType::REM},     {"GOTO", TokenType::GOTO},

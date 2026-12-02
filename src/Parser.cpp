@@ -88,7 +88,7 @@ Statement* Parser::parseLet(TokenStream& tokens,
   }
 
   const Token* varToken = tokens.get();
-  if (!varToken || varToken->type != TokenType::IDENTIFIER) {
+  if (!varToken || varToken->type != TokenType::IDENTIFIER) { //非关键字的字母
     throw BasicError("SYNTAX ERROR");
   }
 
@@ -101,12 +101,14 @@ Statement* Parser::parseLet(TokenStream& tokens,
   auto expr = parseExpression(tokens);
 
   // TODO: create a corresponding stmt and return it.
+  return LetStatement(originLine, varName, expr);
 }
 
 Statement* Parser::parsePrint(TokenStream& tokens,
                               const std::string& originLine) const {
   auto expr = parseExpression(tokens);
   // TODO: create a corresponding stmt and return it.
+  return PrintStatement(originLine, expr);
 }
 
 Statement* Parser::parseInput(TokenStream& tokens,
@@ -122,6 +124,7 @@ Statement* Parser::parseInput(TokenStream& tokens,
 
   std::string varName = varToken->text;
   // TODO: create a corresponding stmt and return it.
+  return InputStatement(originLine, varName);
 }
 
 Statement* Parser::parseGoto(TokenStream& tokens,
@@ -137,6 +140,7 @@ Statement* Parser::parseGoto(TokenStream& tokens,
 
   int targetLine = parseLiteral(lineToken);
   // TODO: create a corresponding stmt and return it.
+  return GotoStatement(originLine, targetLine);
 }
 
 Statement* Parser::parseIf(TokenStream& tokens,
@@ -186,6 +190,7 @@ Statement* Parser::parseIf(TokenStream& tokens,
   int targetLine = parseLiteral(lineToken);
 
   // TODO: create a corresponding stmt and return it.
+  return *IfStatement(originLine, leftExpr, op, rightExpr, targetLine);
 }
 
 Statement* Parser::parseRem(TokenStream& tokens,
@@ -195,11 +200,13 @@ Statement* Parser::parseRem(TokenStream& tokens,
     throw BasicError("SYNTAX ERROR");
   }
   // TODO: create a corresponding stmt and return it.
+  return *RemStatement(originLine, remInfo->text);
 }
 
 Statement* Parser::parseEnd(TokenStream& tokens,
                             const std::string& originLine) const {
   // TODO: create a corresponding stmt and return it.
+  return *EndStatement(originLine);
 }
 
 Expression* Parser::parseExpression(TokenStream& tokens) const {
