@@ -63,4 +63,8 @@ void Program::run(){
   resetAfterRun();
 }
 
+void Program::resetAfterRun() noexcept {
+    programCounter_ = -1;
+    programEnd_ = false;
+}
 

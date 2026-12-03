@@ -16,7 +16,7 @@ void Recorder::remove(int line) {
 
 const Statement* Recorder::get(int line) const noexcept {
     auto it = lines_.find(line);
-    if(it != lines.end()){
+    if(it != lines_.end()){
         return it->second.get();
     }else return nullptr;
 }
