@@ -32,13 +32,18 @@ std::unique_ptr<Statement> ParsedLine::fetchStatement() {
 
 ParsedLine Parser::parseLine(TokenStream& tokens,
                              const std::string& originLine) const {
+  leftParentCount = 0;
   ParsedLine result;
 
   // 检查是否有行号
   const Token* firstToken = tokens.peek();
   if (firstToken && firstToken->type == TokenType::NUMBER) {
     // 解析行号
-    result.setLine(parseLiteral(firstToken));
+    int line = parseLiteral(firstToken)
+    if(line <= 0){
+      throw BasicError("LINE NUMBER ERROR");
+    }
+    result.setLine(line);
     tokens.get();  // 消费行号token
 
     // 如果只有行号，表示删除该行
