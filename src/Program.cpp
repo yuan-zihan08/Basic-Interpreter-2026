@@ -45,6 +45,7 @@ void Program::programEnd(){
 }
 
 void Program::run(){
+    vars_.resetScopes();
     programEnd_ = false;
     programCounter_ = recorder_.nextLine(0); 
 

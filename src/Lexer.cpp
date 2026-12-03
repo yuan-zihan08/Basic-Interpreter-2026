@@ -14,7 +14,8 @@ const std::unordered_map<std::string, TokenType> TABLE = {  //关键字表
     {"IF", TokenType::IF},       {"THEN", TokenType::THEN},
     {"RUN", TokenType::RUN},     {"LIST", TokenType::LIST},
     {"CLEAR", TokenType::CLEAR}, {"QUIT", TokenType::QUIT},
-    {"HELP", TokenType::HELP}};
+    {"HELP", TokenType::HELP}, {"INDENT", TokenType::INDENT},
+    {"DEDENT", TokenType::DEDENT}};
 
 bool isOverflow(const std::string& digits, bool negative) {
   constexpr long long max_limit = std::numeric_limits<int>::max();
@@ -59,7 +60,7 @@ TokenStream Lexer::tokenize(const std::string& line) const {
 
     if (isNumberChar(ch)) {
       int start = column;
-      while (column < line.size() && isNumberChar(line[column])) {
+      while (column <   line.size() && isNumberChar(line[column])) {
         ++column;
       }
       std::string text = line.substr(start, column - start);

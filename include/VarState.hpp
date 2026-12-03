@@ -1,4 +1,4 @@
-   #pragma once
+#pragma once
 
 #include <string>
 #include <unordered_map>
@@ -7,10 +7,15 @@
 
 class VarState {
  public:
+  VarState();
+
   void setValue(const std::string& name, int value);
   int getValue(const std::string& name) const;
   void clear();
+  void indent();
+  void dedent();
+  void resetScopes() noexcept;
 
  private:
-  std::unordered_map<std::string, int> values_;
+  std::vector<std::unordered_map<std::string, int>> scopes_;
 };
