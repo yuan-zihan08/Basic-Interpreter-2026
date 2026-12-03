@@ -39,8 +39,33 @@ InputStatement::InputStatement(std::string source, std::string varName)
 
 void InputStatement::execute(VarState& state, Program&) const {
     int value = 0;
-    std::cout << " ? ";
-    std::cin >> value;  
+    bool isNegative;
+    std::string line;
+    while(true){
+        value = 0;
+        bool flag = true;
+        isNegative = false;
+        std::cout << " ? ";
+        getline(std::cin, line);
+        int begin = line.find_first_not_of(" \t\r\n");
+        int end = line.find_last_not_of(" \t\r\n");
+        std::string num = line.substr(begin, end - begin + 1);
+        for(int i=0; i<num.size(); i++){
+            if(i == 0 && num[i] == '-'){
+                isNegative = true;
+                continue;
+            }
+            if(num[i] >= '0' && num[i] <= '9'){
+                value = value * 10 + num[i] - '0';
+            }else{
+                flag = false;
+                std::cout << "INVALID NUMBER\n";
+                break;
+            }
+        }
+        if(flag) break;
+    }
+    if(isNegative) value *= -1;
     state.setValue(varName_, value);
 }
 
