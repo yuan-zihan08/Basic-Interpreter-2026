@@ -57,10 +57,13 @@ void InputStatement::execute(VarState& state, Program&) const {
         }
         std::string num = line.substr(begin, end - begin + 1);
         for(int i=0; i<num.size(); i++){
-            if(i == 0 && num[i] == '-'){
+            if(i == 0 && num[i] == '-' && line.size() != 1){ 
                 isNegative = true;
                 continue;
             }
+            if(i == 0 && num[i] == '+' && line.size() != 1){
+                continue;
+            } //上一版忽略正号
             if(num[i] >= '0' && num[i] <= '9'){
                 value = value * 10 + num[i] - '0';
             }else{
