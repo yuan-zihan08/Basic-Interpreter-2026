@@ -39,7 +39,7 @@ ParsedLine Parser::parseLine(TokenStream& tokens,
   const Token* firstToken = tokens.peek();
   if (firstToken && firstToken->type == TokenType::NUMBER) {
     // 解析行号
-    int line = parseLiteral(firstToken)
+    int line = parseLiteral(firstToken);
     if(line <= 0){
       throw BasicError("LINE NUMBER ERROR");
     }
