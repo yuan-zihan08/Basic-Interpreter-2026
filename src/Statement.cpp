@@ -50,31 +50,42 @@ void InputStatement::execute(VarState& state, Program&) const {
             return;  // EOF
         }
         int begin = line.find_first_not_of(" \t\r\n");
-        int end = line.find_last_not_of(" \t\r\n");
         if (begin == std::string::npos) {  // 空行
             std::cout << "INVALID NUMBER\n";
             continue;
         }
+        int end = line.find_last_not_of(" \t\r\n");
         std::string num = line.substr(begin, end - begin + 1);
-        for(int i=0; i<num.size(); i++){
-            if(i == 0 && num[i] == '-' && line.size() != 1){ 
-                isNegative = true;
-                continue;
-            }
-            if(i == 0 && num[i] == '+' && line.size() != 1){
-                continue;
-            } //上一版忽略正号
+        int i=0;
+        if(num[i] == '+' || num[i] == '-'){
+            isNegative = (num[i] == '-') ? true : false;
+            i++;
+        }
+        if(i == num.size()){
+            std::cout << "INVALID NUMBER\n";
+            continue;
+        }
+        long long tmp = 0;
+        for(; i < num.size(); i++){
             if(num[i] >= '0' && num[i] <= '9'){
-                value = value * 10 + num[i] - '0';
+                tmp = tmp * 10 + (num[i] - '0');
             }else{
                 flag = false;
-                std::cout << "INVALID NUMBER\n";
+                break;
+            }
+            if(tmp > 2147483648LL){
+                flag = false;
                 break;
             }
         }
-        if(flag) break;
+        const long long limit = isNegative ? 2147483648LL : 2147483647LL;
+        if(!flag || tmp > limit){
+            std::cout << "INVALID NUMBER\n";
+            continue;
+        }
+        value = static_cast<int>(isNegative ? -tmp : tmp);
+        break;
     }
-    if(isNegative) value *= -1;
     state.setValue(varName_, value);
 }
 
