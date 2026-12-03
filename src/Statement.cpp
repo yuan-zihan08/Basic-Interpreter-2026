@@ -46,9 +46,15 @@ void InputStatement::execute(VarState& state, Program&) const {
         bool flag = true;
         isNegative = false;
         std::cout << " ? ";
-        getline(std::cin, line);
+        if (!std::getline(std::cin, line)) {
+            return;  // EOF
+        }
         int begin = line.find_first_not_of(" \t\r\n");
         int end = line.find_last_not_of(" \t\r\n");
+        if (begin == std::string::npos) {  // 空行
+            std::cout << "INVALID NUMBER\n";
+            continue;
+        }
         std::string num = line.substr(begin, end - begin + 1);
         for(int i=0; i<num.size(); i++){
             if(i == 0 && num[i] == '-'){
